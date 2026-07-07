@@ -33,16 +33,6 @@ This project is a fully functional landing page that showcases Employeer's inter
 - Hover lift effect on domain cards
 - CSS custom properties (variables) for the entire design system
 
-## How to View
-
-Download or clone the repository, then open `index.html` in any modern web browser. No build tools or installations required.
-
-```
-git clone https://github.com/YOUR_USERNAME/employeer-landing-page.git
-cd employeer-landing-page
-# Open index.html in Chrome, Firefox, or Edge
-```
-
 
 ## Internship Domains Showcased
 

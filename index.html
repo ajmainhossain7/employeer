@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary meta -->
+  <title>Employeer — Launch Your IT Career</title>
+  <meta name="description" content="Employeer offers structured IT internship and training programs for aspiring developers, designers, and digital professionals. Explore our domains and apply today." />
+  <meta name="author" content="Employeer" />
+
+  <!-- Open Graph (for GitHub/social sharing) -->
+  <meta property="og:title" content="Employeer — IT Internships & Training Programs" />
+  <meta property="og:description" content="Kickstart your tech career with Employeer's real-world internship programs across Front-End Dev, UI/UX, Data Analytics, and more." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts — Inter, loaded with the weights we actually use -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Stylesheet — linked but the file doesn't exist yet (Phase 2) -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ============================================================
+    HEADER / NAVIGATION
+    Sticky top bar. Logo on the left, nav links on the right.
+    The hamburger button is hidden on desktop via CSS (Phase 2).
+  ============================================================ -->
+  <header id="site-header" role="banner">
+    <nav class="navbar" aria-label="Main navigation">
+
+      <!-- Logo — just text for now, easy to swap for an SVG later -->
+      <a href="#hero" class="nav-logo" aria-label="Employeer — go to top">
+        Employeer
+      </a>
+
+      <!-- Hamburger toggle — visible on mobile only (controlled by CSS) -->
+      <button
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-controls="nav-links"
+        aria-expanded="false"
+        aria-label="Open navigation menu"
+        type="button"
+      >
+        <!-- Three bars drawn with spans so we can animate them in CSS -->
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+
+      <!-- Nav links — wrapped in a <ul> because it IS a list of links -->
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="#hero"    class="nav-link">Home</a></li>
+        <li><a href="#about"   class="nav-link">About</a></li>
+        <li><a href="#domains" class="nav-link">Domains</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+    </nav>
+  </header>
+
+
+  <!-- ============================================================
+    MAIN CONTENT
+    Wraps all page sections. Landmark role for screen readers.
+  ============================================================ -->
+  <main id="main-content">
+
+
+    <!-- ----------------------------------------------------------
+      HERO SECTION
+      First thing the visitor sees. Big headline, short pitch, CTA.
+    ---------------------------------------------------------- -->
+    <section id="hero" class="section section--hero" aria-label="Hero">
+
+      <div class="container">
+        <div class="hero__content">
+
+          <!-- Only ONE <h1> per page — that's an SEO rule, not a preference -->
+          <h1 class="hero__heading">
+            Launch Your IT Career<br />with Employeer
+          </h1>
+
+          <p class="hero__subtext">
+            Employeer connects ambitious students and graduates with structured,
+            real-world IT internship programs. Gain hands-on experience, build
+            a portfolio, and step into the industry with confidence.
+          </p>
+
+          <!-- Anchor tag styled as a button — scrolls to #domains -->
+          <a href="#domains" class="btn btn--primary" id="cta-explore">
+            Explore Internships
+          </a>
+
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- ----------------------------------------------------------
+      ABOUT SECTION
+      Short company description — who we are, what makes us different.
+    ---------------------------------------------------------- -->
+    <section id="about" class="section section--about" aria-labelledby="about-heading">
+
+      <div class="container">
+
+        <h2 class="section__title" id="about-heading">About Employeer</h2>
+
+        <p class="about__text">
+          Employeer was founded with one goal: to bridge the gap between classroom learning
+          and industry-ready skills. We partner with companies and professionals to design
+          internship programs that are practical, structured, and genuinely career-building.
+          Unlike generic placements, our programs are curriculum-driven — each week has clear
+          learning outcomes and deliverables, so interns graduate with a real project in their
+          portfolio and the confidence to back it up.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- ----------------------------------------------------------
+      DOMAINS SECTION
+      6 internship domain cards. Grid layout applied in CSS (Phase 2).
+    ---------------------------------------------------------- -->
+    <section id="domains" class="section section--domains" aria-labelledby="domains-heading">
+
+      <div class="container">
+
+        <h2 class="section__title" id="domains-heading">Internship Domains</h2>
+        <p class="section__subtitle">
+          Choose the track that matches your goals. Every program runs on a structured
+          monthly schedule with real deliverables.
+        </p>
+
+        <!-- Card grid — the class "domains-grid" gets display:grid in CSS -->
+        <div class="domains-grid" role="list">
+
+          <article class="domain-card" role="listitem">
+            <div class="domain-card__icon" aria-hidden="true">💻</div>
+            <h3 class="domain-card__title">Front-End Development</h3>
+            <p class="domain-card__desc">
+              Build responsive, interactive websites using HTML, CSS, and JavaScript.
+              Learn modern layout techniques and UI best practices.
+            </p>
+          </article>
+
+          <article class="domain-card" role="listitem">
+            <div class="domain-card__icon" aria-hidden="true">🎨</div>
+            <h3 class="domain-card__title">UI/UX Design</h3>
+            <p class="domain-card__desc">
+              Learn user-centred design principles, wireframing, and prototyping using
+              tools like Figma to create interfaces people love using.
+            </p>
+          </article>
+
+          <article class="domain-card" role="listitem">
+            <div class="domain-card__icon" aria-hidden="true">📣</div>
+            <h3 class="domain-card__title">Digital Marketing</h3>
+            <p class="domain-card__desc">
+              Master SEO, social media strategy, content marketing, and analytics to
+              help brands grow their presence online.
+            </p>
+          </article>
+
+          <article class="domain-card" role="listitem">
+            <div class="domain-card__icon" aria-hidden="true">📊</div>
+            <h3 class="domain-card__title">Data Analytics</h3>
+            <p class="domain-card__desc">
+              Work with real datasets, build dashboards, and turn raw numbers into
+              insights using Excel, SQL, and visualization tools.
+            </p>
+          </article>
+
+          <article class="domain-card" role="listitem">
+            <div class="domain-card__icon" aria-hidden="true">🔒</div>
+            <h3 class="domain-card__title">Cybersecurity</h3>
+            <p class="domain-card__desc">
+              Understand how threats work and how to defend against them. Covers
+              network security fundamentals, ethical hacking basics, and security audits.
+            </p>
+          </article>
+
+          <article class="domain-card" role="listitem">
+            <div class="domain-card__icon" aria-hidden="true">⚙️</div>
+            <h3 class="domain-card__title">Backend Development</h3>
+            <p class="domain-card__desc">
+              Learn server-side programming, REST APIs, and databases. Build the
+              logic that powers modern web applications.
+            </p>
+          </article>
+
+        </div>
+        <!-- /domains-grid -->
+
+      </div>
+
+    </section>
+
+
+    <!-- ----------------------------------------------------------
+      CONTACT SECTION
+      Simple 3-field form. Validation handled by JavaScript (Phase 3).
+    ---------------------------------------------------------- -->
+    <section id="contact" class="section section--contact" aria-labelledby="contact-heading">
+
+      <div class="container">
+
+        <h2 class="section__title" id="contact-heading">Get in Touch</h2>
+        <p class="section__subtitle">
+          Have a question about a program? Fill in the form and we'll get
+          back to you within one business day.
+        </p>
+
+        <form
+          class="contact-form"
+          id="contact-form"
+          novalidate
+          aria-label="Contact Employeer"
+        >
+
+          <!-- Name field -->
+          <div class="form-group" id="group-name">
+            <label class="form-label" for="input-name">Full Name</label>
+            <input
+              class="form-input"
+              type="text"
+              id="input-name"
+              name="name"
+              placeholder="e.g. Ajmain Hossain"
+              autocomplete="name"
+            />
+            <!-- Error message slot — shown/hidden by JS in Phase 3 -->
+            <span class="form-error" id="error-name" role="alert" aria-live="polite"></span>
+          </div>
+
+          <!-- Email field -->
+          <div class="form-group" id="group-email">
+            <label class="form-label" for="input-email">Email Address</label>
+            <input
+              class="form-input"
+              type="email"
+              id="input-email"
+              name="email"
+              placeholder="e.g. ajmain@email.com"
+              autocomplete="email"
+            />
+            <span class="form-error" id="error-email" role="alert" aria-live="polite"></span>
+          </div>
+
+          <!-- Message field -->
+          <div class="form-group" id="group-message">
+            <label class="form-label" for="input-message">Message</label>
+            <textarea
+              class="form-input form-input--textarea"
+              id="input-message"
+              name="message"
+              placeholder="Tell us which program you're interested in, or ask us anything..."
+              rows="5"
+            ></textarea>
+            <span class="form-error" id="error-message" role="alert" aria-live="polite"></span>
+          </div>
+
+          <!-- Submit button -->
+          <button class="btn btn--primary" type="submit" id="btn-submit">
+            Send Message
+          </button>
+
+          <!-- Success banner — hidden until JS shows it -->
+          <div class="form-success" id="form-success" role="status" aria-live="polite" hidden>
+            Thank you! Your message has been sent. We'll be in touch soon.
+          </div>
+
+        </form>
+
+      </div>
+
+    </section>
+
+
+  </main>
+  <!-- /main -->
+
+
+  <!-- ============================================================
+    FOOTER
+    Simple dark bar. Copyright only — keep it clean.
+  ============================================================ -->
+  <footer id="site-footer" role="contentinfo">
+    <div class="container">
+      <p class="footer__copy">
+        &copy; 2026 Employeer. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+
+  <!-- Script tag at the end of <body> — JS loads after HTML is parsed -->
+  <!-- File doesn't exist yet — created in Phase 3 -->
+  <script src="script.js" defer></script>
+
+</body>
+</html>

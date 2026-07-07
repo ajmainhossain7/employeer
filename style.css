@@ -1,0 +1,711 @@
+/* =====================================================
+   style.css — Employeer Landing Page
+   Author: Ajmain Hossain
+   Last updated: July 2026
+
+   TABLE OF CONTENTS
+   1.  CSS Variables (Design Tokens)
+   2.  Reset & Base
+   3.  Typography
+   4.  Layout Utilities
+   5.  Buttons
+   6.  Navigation
+   7.  Hero
+   8.  About
+   9.  Domains
+   10. Contact
+   11. Footer
+   12. Media Queries (tablet & desktop)
+===================================================== */
+
+
+/* =====================================================
+   1. CSS VARIABLES
+   All design decisions live here. Change one value,
+   the whole page updates. Don't hardcode colors.
+===================================================== */
+:root {
+  /* Brand colors */
+  --color-primary:       #1D9E75;
+  --color-primary-dark:  #168a62;
+  --color-primary-light: #e8f7f2;
+
+  /* Page surfaces */
+  --color-bg:      #f8fafb;
+  --color-surface: #ffffff;
+
+  /* Text */
+  --color-text:   #1a1a2e;
+  --color-muted:  #6b7280;
+
+  /* Borders & dividers */
+  --color-border: #e5e7eb;
+
+  /* Footer */
+  --color-footer-bg:   #111827;
+  --color-footer-text: #d1d5db;
+
+  /* Typography */
+  --font-base: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Spacing scale */
+  --space-xs:  8px;
+  --space-sm:  16px;
+  --space-md:  24px;
+  --space-lg:  48px;
+  --space-xl:  80px;
+
+  /* Layout */
+  --container-width: 1100px;
+  --nav-height:      68px;
+
+  /* Radius */
+  --radius-sm:  6px;
+  --radius-md:  10px;
+  --radius-lg:  16px;
+
+  /* Shadows */
+  --shadow-card:  0 2px 12px rgba(0, 0, 0, 0.07);
+  --shadow-hover: 0 6px 24px rgba(0, 0, 0, 0.11);
+  --shadow-nav:   0 1px 0 rgba(0, 0, 0, 0.08);
+
+  /* Transitions */
+  --transition-fast:   150ms ease;
+  --transition-normal: 220ms ease;
+}
+
+
+/* =====================================================
+   2. RESET & BASE
+   Start from a known baseline. No browser quirks.
+===================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* Smooth scroll for anchor links — the CSS way */
+  scroll-behavior: smooth;
+
+  /* Prevent layout shift when scrollbar appears */
+  scroll-padding-top: var(--nav-height);
+
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-base);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+
+  /* Prevents content from touching the top of sticky nav */
+  padding-top: var(--nav-height);
+}
+
+img,
+video {
+  max-width: 100%;
+  display: block;
+}
+
+/* Remove list styling — we'll add it back where needed */
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Focus ring — visible for keyboard users, clean for mouse users */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+
+/* =====================================================
+   3. TYPOGRAPHY
+   Sizes follow a 1.25 modular scale from 1rem base.
+===================================================== */
+h1, h2, h3, h4 {
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+h1 { font-size: clamp(2rem, 5vw, 3rem); }
+h2 { font-size: clamp(1.5rem, 3.5vw, 2.25rem); }
+h3 { font-size: 1.125rem; }
+
+p {
+  color: var(--color-muted);
+  line-height: 1.75;
+}
+
+
+/* =====================================================
+   4. LAYOUT UTILITIES
+   Reusable wrappers used across every section.
+===================================================== */
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;    /* horizontal centering */
+  padding-inline: var(--space-sm);  /* breathing room on small screens */
+}
+
+.section {
+  padding-block: var(--space-lg);   /* top/bottom padding — mobile default */
+}
+
+/* Shared heading styles for About, Domains, Contact */
+.section__title {
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+  font-weight: 700;
+  color: var(--color-text);
+  text-align: center;
+  margin-bottom: var(--space-sm);
+}
+
+.section__subtitle {
+  text-align: center;
+  color: var(--color-muted);
+  max-width: 600px;
+  margin-inline: auto;
+  margin-bottom: var(--space-lg);
+  line-height: 1.75;
+}
+
+
+/* =====================================================
+   5. BUTTONS
+   Two variants: primary (green) and outline.
+===================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: 12px 28px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition:
+    background-color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.btn--primary {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border-color: var(--color-primary);
+}
+
+.btn--primary:hover,
+.btn--primary:focus-visible {
+  background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(29, 158, 117, 0.35);
+}
+
+.btn--primary:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+
+/* =====================================================
+   6. NAVIGATION
+   Sticky top bar. Frosted glass effect on scroll.
+   Hamburger menu for mobile — toggled by JS in Phase 3.
+===================================================== */
+#site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--nav-height);
+  background-color: rgba(255, 255, 255, 0.9);
+
+  /* Frosted glass — gives depth when scrolling over content */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-nav);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: var(--space-sm);
+}
+
+.nav-logo {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+.nav-logo:hover {
+  color: var(--color-primary-dark);
+}
+
+/* Desktop nav links — horizontal row */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.nav-link {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  padding: 6px 4px;
+  position: relative;
+  transition: color var(--transition-fast);
+}
+
+/* Underline that slides in on hover */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-primary);
+  border-radius: 2px;
+  transition: width var(--transition-normal);
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--color-primary);
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  width: 100%;
+}
+
+/* Hamburger button — hidden on desktop, shown on mobile */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 6px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  background: none;
+  border: none;
+  transition: background-color var(--transition-fast);
+}
+
+.nav-toggle:hover {
+  background-color: var(--color-primary-light);
+}
+
+/* The three bars of the hamburger icon */
+.bar {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background-color: var(--color-text);
+  border-radius: 2px;
+  transition: transform var(--transition-normal), opacity var(--transition-fast);
+  transform-origin: center;
+}
+
+/* Animate bars into an X when .nav-open is on the header */
+#site-header.nav-open .bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+#site-header.nav-open .bar:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+#site-header.nav-open .bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+
+/* =====================================================
+   7. HERO
+   First impression — gradient background, big headline.
+===================================================== */
+.section--hero {
+  /* Corrects for the fixed nav */
+  padding-block: var(--space-xl);
+  background: linear-gradient(145deg, #f0fdf8 0%, #e4f5ee 50%, #f8fafb 100%);
+  text-align: center;
+}
+
+.hero__content {
+  max-width: 700px;
+  margin-inline: auto;
+}
+
+.hero__heading {
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  margin-bottom: var(--space-md);
+}
+
+/* Highlight the word "Employeer" in brand green */
+.hero__heading span {
+  color: var(--color-primary);
+}
+
+.hero__subtext {
+  font-size: 1.0625rem;
+  color: var(--color-muted);
+  line-height: 1.75;
+  margin-bottom: var(--space-lg);
+  max-width: 560px;
+  margin-inline: auto;
+  margin-bottom: 36px;
+}
+
+/* Small decorative badge above the heading */
+.hero__badge {
+  display: inline-block;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: var(--space-md);
+  text-transform: uppercase;
+}
+
+
+/* =====================================================
+   8. ABOUT
+   Clean, centered text block. Simple and readable.
+===================================================== */
+.section--about {
+  background-color: var(--color-surface);
+}
+
+.about__text {
+  max-width: 720px;
+  margin-inline: auto;
+  text-align: center;
+  font-size: 1.0625rem;
+  color: var(--color-muted);
+  line-height: 1.8;
+}
+
+
+/* =====================================================
+   9. DOMAINS
+   CSS Grid card layout. auto-fit handles most
+   responsiveness without needing extra breakpoints.
+===================================================== */
+.section--domains {
+  background-color: var(--color-bg);
+}
+
+/* auto-fit + minmax = cards reflow automatically as screen shrinks */
+.domains-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: var(--space-md);
+}
+
+.domain-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 28px 24px;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--transition-normal),
+    box-shadow var(--transition-normal),
+    border-color var(--transition-normal);
+
+  /* Makes cards equal height if grid rows differ */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.domain-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--color-primary-light);
+}
+
+.domain-card__icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.domain-card__title {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-top: 4px;
+}
+
+.domain-card__desc {
+  font-size: 0.9375rem;
+  color: var(--color-muted);
+  line-height: 1.65;
+  margin: 0;
+}
+
+
+/* =====================================================
+   10. CONTACT
+   Form with labeled inputs and inline validation slots.
+===================================================== */
+.section--contact {
+  background-color: var(--color-surface);
+}
+
+.contact-form {
+  max-width: 580px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.form-input {
+  width: 100%;
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+  appearance: none;
+}
+
+.form-input::placeholder {
+  color: #a0aec0;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(29, 158, 117, 0.15);
+  background-color: var(--color-surface);
+}
+
+/* Error state — JS adds .is-error to the .form-group */
+.form-group.is-error .form-input {
+  border-color: #e53e3e;
+  box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.12);
+}
+
+.form-input--textarea {
+  resize: vertical;
+  min-height: 130px;
+  line-height: 1.6;
+}
+
+/* Inline error message — empty by default, filled by JS */
+.form-error {
+  font-size: 0.8125rem;
+  color: #e53e3e;
+  font-weight: 500;
+  min-height: 18px;   /* reserves space so layout doesn't jump */
+}
+
+/* Success banner shown after valid submission */
+.form-success {
+  padding: 14px 18px;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  border: 1.5px solid #a7dfc8;
+  border-radius: var(--radius-sm);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* [hidden] is the native way to hide — JS removes the attribute to show it */
+[hidden] {
+  display: none !important;
+}
+
+/* Submit button — full width on the form */
+.contact-form .btn--primary {
+  align-self: flex-start;
+  min-width: 160px;
+}
+
+
+/* =====================================================
+   11. FOOTER
+   Dark bar, white text. Clean and simple.
+===================================================== */
+#site-footer {
+  background-color: var(--color-footer-bg);
+  padding-block: var(--space-md);
+}
+
+.footer__copy {
+  text-align: center;
+  color: var(--color-footer-text);
+  font-size: 0.875rem;
+}
+
+
+/* =====================================================
+   12. MEDIA QUERIES
+   Mobile is the base. These enhance for larger screens.
+   Breakpoints: 480px (large mobile), 768px (tablet+)
+===================================================== */
+
+/* --- Hamburger visible on mobile, hidden on desktop --- */
+@media (max-width: 767px) {
+
+  /* Show the hamburger toggle button */
+  .nav-toggle {
+    display: flex;
+  }
+
+  /* Nav links are hidden by default on mobile */
+  .nav-links {
+    display: none;
+    position: fixed;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: var(--space-xs) 0;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    z-index: 99;
+  }
+
+  /* JS adds .nav-open to #site-header to reveal the menu */
+  #site-header.nav-open .nav-links {
+    display: flex;
+  }
+
+  .nav-link {
+    padding: 14px var(--space-sm);
+    border-bottom: 1px solid var(--color-border);
+    font-size: 1rem;
+  }
+
+  .nav-link:last-child {
+    border-bottom: none;
+  }
+
+  /* Remove the underline hover effect — not needed vertically */
+  .nav-link::after {
+    display: none;
+  }
+
+  /* Hero tweaks */
+  .section--hero {
+    padding-block: var(--space-lg);
+  }
+
+  /* Domains grid — 1 column on very small screens */
+  .domains-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Contact form submit — full width on mobile */
+  .contact-form .btn--primary {
+    align-self: stretch;
+    text-align: center;
+  }
+
+}
+
+/* --- Tablet and up (768px+) --- */
+@media (min-width: 768px) {
+
+  /* Section padding gets more generous on bigger screens */
+  .section {
+    padding-block: var(--space-xl);
+  }
+
+  .container {
+    padding-inline: var(--space-md);
+  }
+
+  /* Domains — 2 columns on tablet */
+  .domains-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+/* --- Desktop (1024px+) --- */
+@media (min-width: 1024px) {
+
+  /* Domains — 3 columns on desktop */
+  .domains-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+}
